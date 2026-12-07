@@ -576,6 +576,21 @@ public class WhiteboardExtenderContext implements WebContainerListener, WebConte
 	public <R, D extends WebElementEventData, T extends ElementModel<R, D>> void addWebElement(Bundle bundle, T webElement) {
 		lock.lock();
 		try {
+			// The contexts of the element were resolved by its tracker before this lock was obtained. Since then,
+			// the set of matching contexts may have changed - for example the "default" context became available
+			// in webContainerAdded(). reRegisterWebElements() called at that time could not update an element which
+			// was not added to its BundleWhiteboardApplication yet and no one would check the element again.
+			// So the contexts have to be resolved once more, within the same lock that is used to add the element
+			// (https://github.com/ops4j/org.ops4j.pax.web/issues/2219)
+			Filter filter = webElement.getContextFilter();
+			if (filter != null) {
+				List<OsgiContextModel> matching = resolveContexts(bundle, filter);
+				List<OsgiContextModel> resolved = webElement.getContextModels();
+				if (matching.size() != resolved.size() || !matching.containsAll(resolved)) {
+					LOG.debug("Contexts of {} changed before it was added. Resolved again: {}", webElement, matching);
+					webElement.changeContextModels(matching);
+				}
+			}
 			getBundleApplication(bundle).addWebElement(webElement);
 		} finally {
 			lock.unlock();
