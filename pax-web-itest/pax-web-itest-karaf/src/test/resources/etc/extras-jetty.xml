@@ -1,0 +1,68 @@
+<?xml version="1.0"?>
+<!--
+
+    Copyright 2026 OPS4J.
+
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+
+        http://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+
+-->
+<!DOCTYPE Configure PUBLIC "-//Jetty//Configure//EN" "https://jetty.org/configure_10_0.dtd">
+
+<!--
+	Creates (without using them) objects of classes from Jetty packages which are not used by pax-web-jetty itself,
+	but which may be used in external Jetty XML configuration, where the classes are loaded by pax-web-jetty bundle.
+	If any of the classes can't be loaded, processing of this file ends and the handler at the end is not added.
+-->
+<Configure id="Server" class="org.eclipse.jetty.server.Server">
+
+	<!-- jetty-client - as in JETTY_HOME/etc/jetty-openid.xml -->
+	<New id="HttpClient" class="org.eclipse.jetty.client.HttpClient">
+		<Arg>
+			<New class="org.eclipse.jetty.client.transport.HttpClientTransportOverHTTP" />
+		</Arg>
+	</New>
+
+	<!-- jetty-openid - as in JETTY_HOME/etc/jetty-openid.xml -->
+	<New class="org.eclipse.jetty.security.openid.OpenIdConfiguration$Builder" />
+
+	<!-- jetty-plus -->
+	<New class="org.eclipse.jetty.plus.jndi.NamingEntryUtil" />
+	<New class="org.eclipse.jetty.plus.security.DataSourceLoginService" />
+
+	<!-- jetty-proxy -->
+	<New class="org.eclipse.jetty.proxy.ProxyHandler$Forward" />
+
+	<!-- jetty-ee10-servlets -->
+	<New class="org.eclipse.jetty.ee10.servlets.DoSFilter" />
+
+	<!-- jetty-util - as in JETTY_HOME/etc/jetty-halt.xml -->
+	<New class="org.eclipse.jetty.util.component.HaltLifeCycleListener" />
+
+	<!-- jetty-rewrite - a response header that tells that entire file was processed -->
+	<Call name="insertHandler">
+		<Arg>
+			<New class="org.eclipse.jetty.rewrite.handler.RewriteHandler">
+				<Call name="addRule">
+					<Arg>
+						<New class="org.eclipse.jetty.rewrite.handler.HeaderPatternRule">
+							<Set name="pattern">/*</Set>
+							<Set name="headerName">X-Pax-Web-Extras</Set>
+							<Set name="headerValue">configured</Set>
+						</New>
+					</Arg>
+				</Call>
+			</New>
+		</Arg>
+	</Call>
+
+</Configure>

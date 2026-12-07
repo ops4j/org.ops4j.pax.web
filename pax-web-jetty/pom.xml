@@ -75,7 +75,22 @@
 							org.eclipse.jetty.rewrite.handler;resolution:=optional,
 							org.eclipse.jetty.server.handler.gzip,
 							org.eclipse.jetty.server.handler.jmx,
-							org.eclipse.jetty.servlets;resolution:=optional,
+							<!-- Jetty 12.1 compression (jetty-compression.xml, jetty-compression-gzip.xml, ...) -->
+							org.eclipse.jetty.compression;resolution:=optional,
+							org.eclipse.jetty.compression.server;resolution:=optional,
+							org.eclipse.jetty.compression.gzip;resolution:=optional,
+							org.eclipse.jetty.compression.brotli;resolution:=optional,
+							org.eclipse.jetty.compression.zstandard;resolution:=optional,
+							org.eclipse.jetty.util.compression,
+							<!-- other classes that may be used in external Jetty XML configuration -->
+							org.eclipse.jetty.util.component,
+							org.eclipse.jetty.client;resolution:=optional,
+							org.eclipse.jetty.client.transport;resolution:=optional,
+							org.eclipse.jetty.security.openid;resolution:=optional,
+							org.eclipse.jetty.plus.jndi;resolution:=optional,
+							org.eclipse.jetty.plus.security;resolution:=optional,
+							org.eclipse.jetty.proxy;resolution:=optional,
+							org.eclipse.jetty.ee10.servlets;resolution:=optional,
 
 							<!-- other -->
 							javax.management,
