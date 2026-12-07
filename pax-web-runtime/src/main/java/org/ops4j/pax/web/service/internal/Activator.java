@@ -711,6 +711,7 @@ public class Activator implements BundleActivator, PaxWebManagedService.Configur
 		setProperty(properties, PaxWebConfig.PID_CFG_TEMP_DIR, sc.getTemporaryDirectory());
 		setProperty(properties, PaxWebConfig.PID_CFG_HTTP_CHECK_FORWARDED_HEADERS, sc.checkForwardedHeaders());
 		setProperty(properties, PaxWebConfig.PID_CFG_SERVER_CONFIGURATION_FILES, sc.getConfigurationFiles());
+		setProperty(properties, PaxWebConfig.PID_CFG_SERVER_CONFIGURATION_FAIL_ON_ERROR, sc.isConfigurationFailOnError());
 
 		LogConfiguration lc = configuration.logging();
 		setProperty(properties, PaxWebConfig.PID_CFG_LOG_NCSA_ENABLED, lc.isLogNCSAFormatEnabled());

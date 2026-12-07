@@ -41,6 +41,17 @@ public interface ServerConfiguration {
 	File[] getConfigurationFiles();
 
 	/**
+	 * Should a problem with processing any of the {@link #getConfigurationFiles() external server configuration
+	 * files} prevent the server from starting? When {@code false}, the runtime may log the problem and
+	 * start without the configuration from the problematic file. Uses
+	 * {@link PaxWebConfig#PID_CFG_SERVER_CONFIGURATION_FAIL_ON_ERROR}.
+	 *
+	 * @since Pax Web 11.1.5
+	 * @return
+	 */
+	Boolean isConfigurationFailOnError();
+
+	/**
 	 * Returns the file to read external server context configuration from. It's handled only for Jetty
 	 * (etc/jetty-web.xml) and Tomcat (etc/tomcat-context.xml). This configuration applies to all contexts. For
 	 * example Tomcat reads such configuration from {@code $CATALINA_HOME/conf/context.xml}
