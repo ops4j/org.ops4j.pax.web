@@ -107,6 +107,17 @@ sessions. +
 Configures where to look for an external configuration file for the
 underlying web container (e.g. Jetty).
 
+[[BasicConfiguration-org.ops4j.pax.web.config.failOnError]]
+`org.ops4j.pax.web.config.failOnError`
+
+When set to `true`, a problem with processing of an external
+configuration file prevents the web container from starting. By default
+(`false`) Jetty and Tomcat only log a warning and start without the
+configuration from the problematic file (for example without a
+connector, a handler or a limit declared there). Undertow doesn't start
+in such case regardless of this option. A file that doesn't exist always
+prevents the web container from starting.
+
 [[BasicConfiguration-org.ops4j.pax.web.log.ncsa.format]]
 `org.ops4j.pax.web.log.ncsa.format`
 

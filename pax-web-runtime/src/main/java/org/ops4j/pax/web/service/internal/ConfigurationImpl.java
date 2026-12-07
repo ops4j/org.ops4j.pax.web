@@ -238,6 +238,7 @@ public class ConfigurationImpl extends PropertyStore implements Configuration {
 		private final File tmpDir;
 		private final String[] listeningAddresses;
 		private final File[] externalConfigurations;
+		private final boolean externalConfigurationsFailOnError;
 		private final File externalContextConfiguration;
 
 		private final int eventDispatcherThreadCount;
@@ -309,6 +310,8 @@ public class ConfigurationImpl extends PropertyStore implements Configuration {
 				}
 				this.externalConfigurations = fileLocations;
 			}
+			Boolean failOnError = resolveBooleanProperty(PaxWebConfig.PID_CFG_SERVER_CONFIGURATION_FAIL_ON_ERROR);
+			externalConfigurationsFailOnError = failOnError != null && failOnError;
 			String contextConfig = resolveStringProperty(PaxWebConfig.PID_CFG_CONTEXT_CONFIGURATION_FILE);
 			if (contextConfig != null && !"".equals(contextConfig.trim())) {
 				externalContextConfiguration = new File(contextConfig);
@@ -362,6 +365,11 @@ public class ConfigurationImpl extends PropertyStore implements Configuration {
 		@Override
 		public File[] getConfigurationFiles() {
 			return externalConfigurations;
+		}
+
+		@Override
+		public Boolean isConfigurationFailOnError() {
+			return externalConfigurationsFailOnError;
 		}
 
 		@Override

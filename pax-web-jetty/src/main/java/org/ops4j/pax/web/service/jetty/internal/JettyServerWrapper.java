@@ -2737,6 +2737,11 @@ class JettyServerWrapper implements BatchVisitor {
 		try {
 			cfg.configure();
 		} catch (Exception e) {
+			if (this.configuration.server().isConfigurationFailOnError()) {
+				// the server would be started without the configuration from this file (which may be a connector,
+				// a security handler, limits, ...), so we don't start it at all
+				throw new IllegalArgumentException("Problem parsing " + cfg + ": " + e.getMessage(), e);
+			}
 			LOG.warn("Problem parsing {}: {}", cfg, e.getMessage(), e);
 		}
 

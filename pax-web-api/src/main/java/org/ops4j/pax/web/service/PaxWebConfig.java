@@ -55,6 +55,15 @@ public interface PaxWebConfig {
 	String PID_CFG_SERVER_CONFIGURATION_FILES = "org.ops4j.pax.web.config.files";
 
 	/**
+	 * Boolean option. When {@code true}, a problem with processing of external, server-specific configuration
+	 * file (see {@link #PID_CFG_SERVER_CONFIGURATION_FILES}) prevents the server from starting. When {@code false}
+	 * (default), Jetty and Tomcat log a warning and are started without the configuration from the problematic file.
+	 * A file that doesn't exist always prevents the server from starting.
+	 * @since Pax Web 11.1.5
+	 */
+	String PID_CFG_SERVER_CONFIGURATION_FAIL_ON_ERROR = "org.ops4j.pax.web.config.failOnError";
+
+	/**
 	 * Option to specify single global context configuration file (only Jetty and Tomcat).
 	 */
 	String PID_CFG_CONTEXT_CONFIGURATION_FILE = "org.ops4j.pax.web.context.file";

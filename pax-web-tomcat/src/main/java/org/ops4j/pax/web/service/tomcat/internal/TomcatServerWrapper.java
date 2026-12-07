@@ -413,6 +413,10 @@ class TomcatServerWrapper implements BatchVisitor {
 			try (InputStream is = config.openStream()) {
 				digester.parse(is);
 			} catch (IOException | SAXException e) {
+				if (configuration.server().isConfigurationFailOnError()) {
+					// the server would be created using PID configuration only, so we don't start it at all
+					throw new IllegalArgumentException("Problem parsing " + config + ": " + e.getMessage(), e);
+				}
 				LOG.warn("Problem parsing {}: {}", config, e.getMessage(), e);
 			}
 		}

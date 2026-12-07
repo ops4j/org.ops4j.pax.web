@@ -181,6 +181,8 @@ org.osgi.service.http.secure.enabled = false
 
 # external Jetty configuration file where Jetty-specific beans may be declared
 #org.ops4j.pax.web.config.file = ${karaf.etc}/jetty.xml
+# don't start Jetty when the external configuration can't be processed (by default it's only logged)
+#org.ops4j.pax.web.config.failOnError = true
 # optional Jetty context configuration file applied to all web contexts
 # see https://www.eclipse.org/jetty/documentation/jetty-9/index.html#using-basic-descriptor-files
 #org.ops4j.pax.web.context.file = ${karaf.etc}/jetty-web.xml
@@ -256,6 +258,8 @@ org.osgi.service.http.secure.enabled = false
 
 # external Tomcat configuration file where Tomcat-specific beans may be declared
 #org.ops4j.pax.web.config.file = ${karaf.etc}/tomcat-server.xml
+# don't start Tomcat when the external configuration can't be processed (by default it's only logged)
+#org.ops4j.pax.web.config.failOnError = true
 # optional Tomcat context configuration file applied to all web contexts
 # see https://tomcat.apache.org/tomcat-9.0-doc/config/context.html
 #org.ops4j.pax.web.context.file = ${karaf.etc}/tomcat-context.xml
