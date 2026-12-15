@@ -61,6 +61,33 @@ behind not including Jetty is to allow you to make your choice about the
 version of Jetty to be used, as for example, in case that a new version
 of Jetty is available and you are in need to use it.
 
+[[Artifacts-pax-web-jetty-ee11]]
+== pax-web-jetty-ee11
+
+The same implementation as pax-web-jetty, but based on
+Jetty's Jakarta EE 11 bundles (`org.eclipse.jetty.ee11`, Servlet API 6.1)
+instead of Jakarta EE 10 bundles (`org.eclipse.jetty.ee10`). Use *either*
+pax-web-jetty *or* pax-web-jetty-ee11. Installing both in one framework is
+not supported.
+
+In Karaf, install these features:
+
+[width="100%",options="header"]
+|=======================================================
+|Jakarta EE 10 |Jakarta EE 11
+|`pax-web-http-jetty` |`pax-web-http-jetty-ee11`
+|`pax-web-jetty-websockets` |`pax-web-jetty-ee11-websockets`
+|=======================================================
+
+`pax-web-jetty-http2` and `pax-web-jetty-extras` features can be used with
+both versions.
+
+When switching to pax-web-jetty-ee11, remember to change:
+
+* `org.eclipse.jetty.ee10` class names used in Jetty XML files
+* `Fragment-Host` of the fragments attached to pax-web-jetty to
+`org.ops4j.pax.web.pax-web-jetty-ee11`
+
 [[Artifacts-pax-web-jetty-bundle]]
 == pax-web-jetty-bundle
 

@@ -22,8 +22,6 @@ import org.ops4j.pax.exam.junit.PaxExam;
 import org.ops4j.pax.exam.options.MavenArtifactProvisionOption;
 import org.ops4j.pax.web.itest.container.war.AbstractWarBasicAuthSecuredIntegrationTest;
 
-import static org.ops4j.pax.exam.Constants.START_LEVEL_TEST_BUNDLE;
-import static org.ops4j.pax.exam.CoreOptions.mavenBundle;
 import static org.ops4j.pax.exam.OptionUtils.combine;
 
 @RunWith(PaxExam.class)
@@ -34,8 +32,7 @@ public class WarBasicAuthSecuredIntegrationTest extends AbstractWarBasicAuthSecu
 		Option[] serverOptions = combine(combine(baseConfigure(), paxWebJetty()), configAdmin());
 		// this will install a fragment attached to pax-web-jetty bundle, so it can find "jetty.xml" resource
 		// used to alter the Jetty server
-		MavenArtifactProvisionOption auth = mavenBundle("org.ops4j.pax.web.samples", "auth-config-fragment-jetty")
-				.versionAsInProject().startLevel(START_LEVEL_TEST_BUNDLE - 1).noStart();
+		MavenArtifactProvisionOption auth = paxWebJettyFragment("auth-config-fragment-jetty");
 		Option[] authOptions = combine(serverOptions, auth);
 		return combine(authOptions, paxWebExtenderWar());
 	}

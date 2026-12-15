@@ -55,7 +55,6 @@ import org.apache.commons.io.IOUtils;
 import org.apache.felix.utils.extender.Extension;
 import org.apache.jasper.servlet.JspServlet;
 import org.apache.tomcat.websocket.server.WsSci;
-import org.eclipse.jetty.ee10.websocket.jakarta.server.config.JakartaWebSocketServletContainerInitializer;
 import org.junit.After;
 import org.junit.AfterClass;
 import org.junit.Before;
@@ -169,6 +168,7 @@ public class MultiContainerTestSupport {
 	protected Bundle jspBundle;
 
 	protected Bundle wsGenericBundle;
+	protected Bundle paxWebJettyBundle;
 	protected Bundle wsJettyBundle;
 	protected Bundle wsTomcatBundle;
 	protected Bundle wsUndertowBundle;
@@ -337,7 +337,9 @@ public class MultiContainerTestSupport {
 
 		if (enableWebSockets()) {
 			wsGenericBundle = mockBundle("org.ops4j.pax.web.pax-web-websocket", null, false);
-			wsJettyBundle = mockBundle("org.eclipse.jetty.ee10.websocket.jakarta.server", null, false);
+			String jettyEE = System.getProperty("jetty.ee", "ee10");
+			paxWebJettyBundle = mockBundle("org.ops4j.pax.web.pax-web-jetty" + ("ee11".equals(jettyEE) ? "-ee11" : ""), null, false);
+			wsJettyBundle = mockBundle("org.eclipse.jetty." + jettyEE + ".websocket.jakarta.server", null, false);
 			wsTomcatBundle = mockBundle("org.ops4j.pax.web.pax-web-tomcat-websocket", null, false);
 			wsUndertowBundle = mockBundle("org.ops4j.pax.web.pax-web-undertow-websocket", null, false);
 
@@ -353,7 +355,7 @@ public class MultiContainerTestSupport {
 			when(wsGenericBundle.loadClass(anyString()))
 					.thenAnswer(i -> PaxWebWebSocketsServletContainerInitializer.class.getClassLoader().loadClass(i.getArgument(0, String.class)));
 			when(wsJettyBundle.loadClass(anyString()))
-					.thenAnswer(i -> JakartaWebSocketServletContainerInitializer.class.getClassLoader().loadClass(i.getArgument(0, String.class)));
+					.thenAnswer(i -> getClass().getClassLoader().loadClass(i.getArgument(0, String.class)));
 			when(wsTomcatBundle.loadClass(anyString()))
 					.thenAnswer(i -> WsSci.class.getClassLoader().loadClass(i.getArgument(0, String.class)));
 			when(wsUndertowBundle.loadClass(anyString()))

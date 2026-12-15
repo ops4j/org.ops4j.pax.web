@@ -35,6 +35,7 @@ import org.junit.Before;
 import org.junit.Rule;
 import org.junit.rules.TestName;
 import org.ops4j.pax.exam.Option;
+import org.ops4j.pax.exam.options.MavenArtifactProvisionOption;
 import org.ops4j.pax.exam.spi.reactors.ExamReactorStrategy;
 import org.ops4j.pax.exam.spi.reactors.PerClass;
 import org.ops4j.pax.logging.PaxLoggingConstants;
@@ -97,6 +98,9 @@ public abstract class AbstractControlledTestBase {
 
 	public static final Logger LOG = LoggerFactory.getLogger("org.ops4j.pax.web.itest");
 	public static final String PROBE_SYMBOLIC_NAME = "PaxExam-Probe";
+
+	/** Jakarta EE version used in Jetty tests: {@code ee10} (pax-web-jetty) or {@code ee11} (pax-web-jetty-ee11) */
+	protected static final String JETTY_EE = System.getProperty("jetty.ee", "ee10");
 
 	// location of where pax-logging-api will have output file written according to
 	// "org.ops4j.pax.logging.useFileLogFallback" system/context property
@@ -301,7 +305,7 @@ public abstract class AbstractControlledTestBase {
 	 */
 	protected Option[] paxWebJetty() {
 		return new Option[] {
-				mavenBundle("org.ops4j.pax.web", "pax-web-jetty")
+				mavenBundle("org.ops4j.pax.web", "ee11".equals(JETTY_EE) ? "pax-web-jetty-ee11" : "pax-web-jetty")
 						.versionAsInProject().startLevel(START_LEVEL_TEST_BUNDLE - 1),
 
 				mavenBundle().groupId("org.eclipse.jetty")
@@ -317,8 +321,8 @@ public abstract class AbstractControlledTestBase {
 						.artifactId("jetty-server").versionAsInProject(),
 				mavenBundle().groupId("org.eclipse.jetty")
 						.artifactId("jetty-xml").versionAsInProject(),
-				mavenBundle().groupId("org.eclipse.jetty.ee10")
-						.artifactId("jetty-ee10-servlet").versionAsInProject(),
+				mavenBundle().groupId("org.eclipse.jetty." + JETTY_EE)
+						.artifactId("jetty-" + JETTY_EE + "-servlet").versionAsInProject(),
 				mavenBundle().groupId("org.eclipse.jetty")
 						.artifactId("jetty-session").versionAsInProject(),
 				mavenBundle().groupId("org.eclipse.jetty")
@@ -326,6 +330,19 @@ public abstract class AbstractControlledTestBase {
 //				mavenBundle().groupId("org.eclipse.jetty")
 //						.artifactId("jetty-jaas").versionAsInProject()
 		};
+	}
+
+	/**
+	 * A fragment from {@code org.ops4j.pax.web.samples} which can be attached to the used pax-web-jetty bundle
+	 * @param artifactId
+	 * @return
+	 */
+	protected MavenArtifactProvisionOption paxWebJettyFragment(String artifactId) {
+		MavenArtifactProvisionOption fragment = mavenBundle("org.ops4j.pax.web.samples", artifactId);
+		if ("ee11".equals(JETTY_EE)) {
+			fragment.classifier("ee11");
+		}
+		return fragment.versionAsInProject().startLevel(START_LEVEL_TEST_BUNDLE - 1).noStart();
 	}
 
 	/**
@@ -364,16 +381,16 @@ public abstract class AbstractControlledTestBase {
 						.artifactId("jetty-client").versionAsInProject(),
 				mavenBundle().groupId("org.eclipse.jetty")
 						.artifactId("jetty-alpn-client").versionAsInProject(),
-				mavenBundle().groupId("org.eclipse.jetty.ee10.websocket")
-						.artifactId("jetty-ee10-websocket-jakarta-common").versionAsInProject(),
-				mavenBundle().groupId("org.eclipse.jetty.ee10.websocket")
-						.artifactId("jetty-ee10-websocket-jakarta-client").versionAsInProject(),
+				mavenBundle().groupId("org.eclipse.jetty." + JETTY_EE + ".websocket")
+						.artifactId("jetty-" + JETTY_EE + "-websocket-jakarta-common").versionAsInProject(),
+				mavenBundle().groupId("org.eclipse.jetty." + JETTY_EE + ".websocket")
+						.artifactId("jetty-" + JETTY_EE + "-websocket-jakarta-client").versionAsInProject(),
 				mavenBundle().groupId("org.eclipse.jetty.ee")
 						.artifactId("jetty-ee-webapp").versionAsInProject(),
-				mavenBundle().groupId("org.eclipse.jetty.ee10")
-						.artifactId("jetty-ee10-webapp").versionAsInProject(),
-				mavenBundle().groupId("org.eclipse.jetty.ee10.websocket")
-						.artifactId("jetty-ee10-websocket-jakarta-server").versionAsInProject(),
+				mavenBundle().groupId("org.eclipse.jetty." + JETTY_EE)
+						.artifactId("jetty-" + JETTY_EE + "-webapp").versionAsInProject(),
+				mavenBundle().groupId("org.eclipse.jetty." + JETTY_EE + ".websocket")
+						.artifactId("jetty-" + JETTY_EE + "-websocket-jakarta-server").versionAsInProject(),
 //				mavenBundle().groupId("org.eclipse.jetty.websocket")
 //						.artifactId("websocket-jetty-api").versionAsInProject(),
 				mavenBundle().groupId("org.eclipse.jetty.websocket")
@@ -382,8 +399,8 @@ public abstract class AbstractControlledTestBase {
 						.artifactId("jetty-websocket-core-client").versionAsInProject(),
 				mavenBundle().groupId("org.eclipse.jetty.websocket")
 						.artifactId("jetty-websocket-core-server").versionAsInProject(),
-				mavenBundle().groupId("org.eclipse.jetty.ee10.websocket")
-						.artifactId("jetty-ee10-websocket-servlet").versionAsInProject(),
+				mavenBundle().groupId("org.eclipse.jetty." + JETTY_EE + ".websocket")
+						.artifactId("jetty-" + JETTY_EE + "-websocket-servlet").versionAsInProject(),
 				mavenBundle("org.apache.aries.spifly", "org.apache.aries.spifly.dynamic.bundle")
 						.versionAsInProject().startLevel(START_LEVEL_TEST_BUNDLE - 1),
 				mavenBundle("org.ow2.asm", "asm")

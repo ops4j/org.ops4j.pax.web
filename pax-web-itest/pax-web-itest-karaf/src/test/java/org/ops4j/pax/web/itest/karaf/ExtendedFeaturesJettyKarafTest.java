@@ -22,7 +22,7 @@ public class ExtendedFeaturesJettyKarafTest extends ExtendedFeaturesBaseKarafTes
 
 	@Override
 	protected String containerSpecificRuntimeFeature() {
-		return "pax-web-http-jetty";
+		return jettyFeature();
 	}
 
 }

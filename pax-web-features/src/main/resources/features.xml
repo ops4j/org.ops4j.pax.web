@@ -65,7 +65,7 @@
 		possible to install respective "pax-web-*-websockets" features to provide WebSockets (JSR 356) support
 	-->
 
-	<feature name="pax-web-jetty" description="Jetty 12 bundles" version="${dependency.org.eclipse.jetty}">
+	<feature name="pax-web-jetty-common" description="Jetty 12 bundles independent of Jakarta EE version" version="${dependency.org.eclipse.jetty}">
 		<bundle start-level="30" dependency="true">mvn:jakarta.servlet/jakarta.servlet-api/${dependency.jakarta.servlet-api}</bundle>
 
 		<bundle start-level="30">mvn:org.eclipse.jetty/jetty-client/${dependency.org.eclipse.jetty}</bundle>
@@ -80,13 +80,28 @@
 		<bundle start-level="30">mvn:org.eclipse.jetty/jetty-session/${dependency.org.eclipse.jetty}</bundle>
 		<bundle start-level="30">mvn:org.eclipse.jetty/jetty-security/${dependency.org.eclipse.jetty}</bundle>
 		<bundle start-level="30">mvn:org.eclipse.jetty/jetty-jmx/${dependency.org.eclipse.jetty}</bundle>
-<!--		<bundle start-level="30">mvn:org.eclipse.jetty.ee10/jetty-ee10-annotations/${dependency.org.eclipse.jetty}</bundle>-->
+	</feature>
+
+	<feature name="pax-web-jetty" description="Jetty 12 bundles" version="${dependency.org.eclipse.jetty}">
+		<feature>pax-web-jetty-common</feature>
+
 		<bundle start-level="30">mvn:org.eclipse.jetty.ee10/jetty-ee10-servlet/${dependency.org.eclipse.jetty}</bundle>
 		<bundle start-level="30">mvn:org.eclipse.jetty.ee10/jetty-ee10-servlets/${dependency.org.eclipse.jetty}</bundle>
 	</feature>
 
+	<!--
+		Jetty 12 with Jakarta EE 11 (Servlet API 6.1). Use the "pax-web-*jetty-ee11*" features instead of (not together
+		with) the "pax-web-*jetty*" features without this suffix, which use Jetty 12 with Jakarta EE 10
+	-->
+	<feature name="pax-web-jetty-ee11" description="Jetty 12 bundles for Jakarta EE 11" version="${dependency.org.eclipse.jetty}">
+		<feature>pax-web-jetty-common</feature>
+
+		<bundle start-level="30">mvn:org.eclipse.jetty.ee11/jetty-ee11-servlet/${dependency.org.eclipse.jetty}</bundle>
+		<bundle start-level="30">mvn:org.eclipse.jetty.ee11/jetty-ee11-servlets/${dependency.org.eclipse.jetty}</bundle>
+	</feature>
+
 	<feature name="pax-web-jetty-extras" description="Jetty 12 additional bundles" version="${dependency.org.eclipse.jetty}">
-		<feature>pax-web-jetty</feature>
+		<feature>pax-web-jetty-common</feature>
 		<feature>spifly</feature>
 
 <!--		<bundle start-level="30" dependency="true">mvn:jakarta.annotation/jakarta.annotation-api/${dependency.jakarta.annotation-api}</bundle>-->
@@ -122,8 +137,32 @@
 		<bundle start-level="30">mvn:org.eclipse.jetty.ee10.websocket/jetty-ee10-websocket-servlet/${dependency.org.eclipse.jetty}</bundle>
 	</feature>
 
+	<feature name="pax-web-jetty-ee11-websockets" description="Jetty 12 bundles for Web Sockets support (Jakarta EE 11)" version="${dependency.org.eclipse.jetty}">
+		<feature>pax-web-websockets</feature>
+		<feature>pax-web-jetty-ee11</feature>
+		<feature>pax-web-http-jetty-ee11</feature>
+		<feature>spifly</feature>
+
+		<bundle start-level="30">mvn:org.eclipse.jetty.compression/jetty-compression-common/${dependency.org.eclipse.jetty}</bundle>
+		<bundle start-level="30">mvn:org.eclipse.jetty/jetty-client/${dependency.org.eclipse.jetty}</bundle>
+		<bundle start-level="30">mvn:org.eclipse.jetty/jetty-alpn-client/${dependency.org.eclipse.jetty}</bundle>
+		<bundle start-level="30">mvn:org.eclipse.jetty.websocket/jetty-websocket-jetty-api/${dependency.org.eclipse.jetty}</bundle>
+		<bundle start-level="30">mvn:org.eclipse.jetty.websocket/jetty-websocket-jetty-common/${dependency.org.eclipse.jetty}</bundle>
+		<bundle start-level="30">mvn:org.eclipse.jetty.websocket/jetty-websocket-jetty-client/${dependency.org.eclipse.jetty}</bundle>
+		<bundle start-level="30">mvn:org.eclipse.jetty.websocket/jetty-websocket-jetty-server/${dependency.org.eclipse.jetty}</bundle>
+		<bundle start-level="30">mvn:org.eclipse.jetty.websocket/jetty-websocket-core-common/${dependency.org.eclipse.jetty}</bundle>
+		<bundle start-level="30">mvn:org.eclipse.jetty.websocket/jetty-websocket-core-client/${dependency.org.eclipse.jetty}</bundle>
+		<bundle start-level="30">mvn:org.eclipse.jetty.websocket/jetty-websocket-core-server/${dependency.org.eclipse.jetty}</bundle>
+		<bundle start-level="30">mvn:org.eclipse.jetty.ee11/jetty-ee11-webapp/${dependency.org.eclipse.jetty}</bundle>
+		<bundle start-level="30">mvn:org.eclipse.jetty.ee11.websocket/jetty-ee11-websocket-jakarta-common/${dependency.org.eclipse.jetty}</bundle>
+		<bundle start-level="30">mvn:org.eclipse.jetty.ee11.websocket/jetty-ee11-websocket-jakarta-client/${dependency.org.eclipse.jetty}</bundle>
+		<bundle start-level="30">mvn:org.eclipse.jetty.ee11.websocket/jetty-ee11-websocket-jakarta-server/${dependency.org.eclipse.jetty}</bundle>
+		<bundle start-level="30">mvn:org.eclipse.jetty.ee11.websocket/jetty-ee11-websocket-jetty-server/${dependency.org.eclipse.jetty}</bundle>
+		<bundle start-level="30">mvn:org.eclipse.jetty.ee11.websocket/jetty-ee11-websocket-servlet/${dependency.org.eclipse.jetty}</bundle>
+	</feature>
+
 	<feature name="pax-web-jetty-http2" description="Jetty 12 bundles for HTTP/2 support" version="${dependency.org.eclipse.jetty}" >
-		<feature>pax-web-jetty</feature>
+		<feature>pax-web-jetty-common</feature>
 
 		<bundle start-level="30">mvn:org.eclipse.jetty.http2/jetty-http2-hpack/${dependency.org.eclipse.jetty}</bundle>
 		<bundle start-level="30">mvn:org.eclipse.jetty.http2/jetty-http2-common/${dependency.org.eclipse.jetty}</bundle>
@@ -135,7 +174,7 @@
 	</feature>
 
 	<feature name="pax-web-jetty-http2-extras" description="Jetty 12 additional bundles for HTTP/2 support" version="${dependency.org.eclipse.jetty}" >
-		<feature>pax-web-jetty</feature>
+		<feature>pax-web-jetty-common</feature>
 
 		<bundle start-level="30">mvn:org.eclipse.jetty/jetty-alpn-client/${dependency.org.eclipse.jetty}</bundle>
 		<bundle start-level="30">mvn:org.eclipse.jetty.http2/jetty-http2-hpack/${dependency.org.eclipse.jetty}</bundle>
@@ -150,6 +189,62 @@
 		<feature>pax-web-jetty</feature>
 		<bundle start-level="30">mvn:org.ops4j.pax.web/pax-web-runtime/${project.version}</bundle>
 		<bundle start-level="30">mvn:org.ops4j.pax.web/pax-web-jetty/${project.version}</bundle>
+		<bundle start-level="30">mvn:org.ops4j.pax.web/pax-web-tomcat-common/${project.version}</bundle>
+
+		<capability>pax.web.http.provider;provider:=jetty</capability>
+
+		<config name="org.ops4j.pax.web">
+# non secure connector configuration
+org.osgi.service.http.enabled = true
+org.osgi.service.http.port = 8181
+
+# secure connector configuration
+org.osgi.service.http.secure.enabled = false
+#org.osgi.service.http.port.secure = 8443
+#org.ops4j.pax.web.ssl.truststore = ${karaf.etc}/server.keystore
+#org.ops4j.pax.web.ssl.truststore.password = passw0rd
+#org.ops4j.pax.web.ssl.truststore.type = JKS
+#org.ops4j.pax.web.ssl.keystore = ${karaf.etc}/server.keystore
+#org.ops4j.pax.web.ssl.keystore.password = passw0rd
+#org.ops4j.pax.web.ssl.keystore.type = JKS
+#org.ops4j.pax.web.ssl.key.password = passw0rd
+#org.ops4j.pax.web.ssl.key.alias = server
+#org.ops4j.pax.web.ssl.clientauth.needed = false
+#org.ops4j.pax.web.ssl.protocols.included = TLSv1.3
+#org.ops4j.pax.web.ssl.protocol = TLSv1.3
+#org.ops4j.pax.web.ssl.protocols.included = TLSv1.2 TLSv1.3
+#org.ops4j.pax.web.ssl.ciphersuites.included = TLS_RSA_WITH_AES_128_CBC_SHA, TLS_RSA_WITH_AES_256_GCM_SHA384
+#org.ops4j.pax.web.ssl.secureRandom.algorithm = NativePRNGNonBlocking
+#org.ops4j.pax.web.ssl.renegotiationAllowed = true
+#org.ops4j.pax.web.ssl.session.enabled = true
+
+# external Jetty configuration file where Jetty-specific beans may be declared
+#org.ops4j.pax.web.config.file = ${karaf.etc}/jetty.xml
+# optional Jetty context configuration file applied to all web contexts
+# see https://www.eclipse.org/jetty/documentation/jetty-9/index.html#using-basic-descriptor-files
+#org.ops4j.pax.web.context.file = ${karaf.etc}/jetty-web.xml
+
+# SameSite attribute configuration for session cookie (possible values: none, lax, strict)
+# Important: when using OpenID Connect / Oauth2 (e.g., Keycloak) SameSite=strict won't work, because
+# the Keycloak redirected response after authentication should contain JSESSIONID cookie
+#org.ops4j.pax.web.session.cookie.sameSite = strict
+
+# this is a root directory for all the context-specific directories managed by Pax Web
+jakarta.servlet.context.tempdir = ${karaf.data}/pax-web/tmp
+		</config>
+		<configfile finalname="${karaf.etc}/jetty.xml">
+			mvn:org.ops4j.pax.web/pax-web-features/${project.version}/xml/config-jetty
+		</configfile>
+		<configfile finalname="${karaf.etc}/jetty-web.xml">
+			mvn:org.ops4j.pax.web/pax-web-features/${project.version}/xml/context-jetty
+		</configfile>
+	</feature>
+
+	<feature name="pax-web-http-jetty-ee11" description="Http Service implementation using Jetty 12 and Jakarta EE 11" version="${project.version}">
+		<feature>pax-web-core</feature>
+		<feature>pax-web-jetty-ee11</feature>
+		<bundle start-level="30">mvn:org.ops4j.pax.web/pax-web-runtime/${project.version}</bundle>
+		<bundle start-level="30">mvn:org.ops4j.pax.web/pax-web-jetty-ee11/${project.version}</bundle>
 		<bundle start-level="30">mvn:org.ops4j.pax.web/pax-web-tomcat-common/${project.version}</bundle>
 
 		<capability>pax.web.http.provider;provider:=jetty</capability>

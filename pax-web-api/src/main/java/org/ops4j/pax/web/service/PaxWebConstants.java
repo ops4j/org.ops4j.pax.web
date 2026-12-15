@@ -69,9 +69,15 @@ public interface PaxWebConstants {
 
 	/**
 	 * The only supported {@link jakarta.servlet.ServletContainerInitializer} class that configures WebSocket
-	 * container for Jetty
+	 * container for Jetty (pax-web-jetty)
 	 */
 	String DEFAULT_WEBSOCKET_JETTY_SCI_CLASS = "org.eclipse.jetty.ee10.websocket.jakarta.server.config.JakartaWebSocketServletContainerInitializer";
+	/**
+	 * The only supported {@link jakarta.servlet.ServletContainerInitializer} class that configures WebSocket
+	 * container for Jetty using Jakarta EE 11 (pax-web-jetty-ee11)
+	 * @since Pax Web 11.1.5
+	 */
+	String DEFAULT_WEBSOCKET_JETTY_EE11_SCI_CLASS = "org.eclipse.jetty.ee11.websocket.jakarta.server.config.JakartaWebSocketServletContainerInitializer";
 	/**
 	 * The only supported {@link jakarta.servlet.ServletContainerInitializer} class that configures WebSocket
 	 * container for Tomcat

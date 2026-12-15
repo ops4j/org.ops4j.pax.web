@@ -97,12 +97,16 @@
 								<feature>pax-web-specs</feature>
 								<feature>pax-web-core</feature>
 								<feature>pax-web-websockets</feature>
+								<feature>pax-web-jetty-common</feature>
 								<feature>pax-web-jetty</feature>
+								<feature>pax-web-jetty-ee11</feature>
 								<feature>pax-web-jetty-websockets</feature>
+								<feature>pax-web-jetty-ee11-websockets</feature>
 								<feature>pax-web-jetty-extras</feature>
 								<feature>pax-web-jetty-http2</feature>
 								<feature>pax-web-jetty-http2-extras</feature>
 								<feature>pax-web-http-jetty</feature>
+								<feature>pax-web-http-jetty-ee11</feature>
 								<feature>pax-web-tomcat</feature>
 								<feature>pax-web-tomcat-websockets</feature>
 								<feature>pax-web-http-tomcat</feature>
@@ -201,6 +205,10 @@
 		<dependency>
 			<groupId>org.ops4j.pax.web</groupId>
 			<artifactId>pax-web-jetty</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.ops4j.pax.web</groupId>
+			<artifactId>pax-web-jetty-ee11</artifactId>
 		</dependency>
 		<dependency>
 			<groupId>org.ops4j.pax.web</groupId>

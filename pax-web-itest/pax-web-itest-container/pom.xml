@@ -88,6 +88,7 @@
 						<karaf.version>${dependency.org.apache.karaf}</karaf.version>
 						<owasp-encoder.version>${dependency.org.owasp.encoder}</owasp-encoder.version>
 						<pax-web.version>${project.version}</pax-web.version>
+						<jetty.ee>${jetty.ee}</jetty.ee>
 					</systemPropertyVariables>
 					<redirectTestOutputToFile>true</redirectTestOutputToFile>
 					<runOrder>alphabetical</runOrder>

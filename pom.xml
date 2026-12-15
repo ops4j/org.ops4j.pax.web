@@ -781,6 +781,11 @@
 			</dependency>
 			<dependency>
 				<groupId>org.ops4j.pax.web</groupId>
+				<artifactId>pax-web-jetty-ee11</artifactId>
+				<version>${project.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.ops4j.pax.web</groupId>
 				<artifactId>pax-web-jetty-bundle</artifactId>
 				<version>${project.version}</version>
 			</dependency>
@@ -2085,6 +2090,13 @@
 				<type>pom</type>
 				<scope>import</scope>
 			</dependency>
+			<dependency>
+				<groupId>org.eclipse.jetty.ee11</groupId>
+				<artifactId>jetty-ee11-bom</artifactId>
+				<version>${dependency.org.eclipse.jetty}</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
 
 			<!-- Tomcat -->
 
@@ -2868,6 +2880,7 @@
 
 		<!-- Jetty 12 support -->
 		<module>pax-web-jetty</module>
+		<module>pax-web-jetty-ee11</module>
  		<module>pax-web-jetty-bundle</module>
 
 		<!-- Tomcat 11 support -->

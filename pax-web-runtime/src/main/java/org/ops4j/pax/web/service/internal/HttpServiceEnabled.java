@@ -1989,6 +1989,7 @@ public class HttpServiceEnabled implements WebContainer, StoppableHttpService {
 								cimForGenericWSSupport = cim;
 								break;
 							case PaxWebConstants.DEFAULT_WEBSOCKET_JETTY_SCI_CLASS:
+							case PaxWebConstants.DEFAULT_WEBSOCKET_JETTY_EE11_SCI_CLASS:
 								cimForJettyWSSupport = cim;
 								break;
 							case PaxWebConstants.DEFAULT_WEBSOCKET_TOMCAT_SCI_CLASS:
@@ -2006,7 +2007,7 @@ public class HttpServiceEnabled implements WebContainer, StoppableHttpService {
 						// we may need Jetty-specific SCI for WebSockets
 						if (cimForJettyWSSupport == null) {
 							cimForJettyWSSupport = createContainerSpecificWsSCIModel(jettyWebSocketBundle, model,
-									PaxWebConstants.DEFAULT_WEBSOCKET_JETTY_SCI_CLASS, "Jetty");
+									Utils.getJettyWebSocketSCIClass(jettyWebSocketBundle), "Jetty");
 							cimForJettyWSSupport.setForJetty(true);
 							batch.addContainerInitializerModel(cimForJettyWSSupport);
 						}

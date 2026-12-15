@@ -45,6 +45,8 @@ WARNING: If the version you are using is
 the non bundled version of jetty bundle you should use
 `org.ops4j.pax.web.pax-web-jetty` instead of
 `org.ops4j.pax.web.pax-web-jetty-bundle` as value of `Fragment-Host`.
+For Jakarta EE 11 version of Jetty use
+`org.ops4j.pax.web.pax-web-jetty-ee11`.
 
 Put jetty.xml in root directory of fragment.
 For example, take a look at a simple example fragment bundle from Pax

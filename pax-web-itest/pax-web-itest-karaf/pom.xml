@@ -55,6 +55,7 @@
 
 						<karaf.version>${dependency.org.apache.karaf}</karaf.version>
 						<pax-web.version>${project.version}</pax-web.version>
+						<jetty.ee>${jetty.ee}</jetty.ee>
 						<commons-fileupload.version>${dependency.commons-fileupload}</commons-fileupload.version>
 						<commons-io.version>${dependency.commons-io}</commons-io.version>
 						<felix-webconsole.version>${dependency.org.apache.felix.webconsole}</felix-webconsole.version>

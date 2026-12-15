@@ -176,6 +176,7 @@ public class AbstractKarafTestBase extends AbstractControlledTestBase {
 
 				systemProperty("karaf.log.console").value("OFF"),
 				systemProperty("pax-web.version").value(System.getProperty("pax-web.version")),
+				systemProperty("jetty.ee").value(JETTY_EE),
 
 				// contains private packaged Http Client (non-OSGi HttpClient 5)
 				mavenBundle("org.ops4j.pax.web.itest", "pax-web-itest-utils").versionAsInProject(),
@@ -201,14 +202,19 @@ public class AbstractKarafTestBase extends AbstractControlledTestBase {
 		return features(paxWebFeatures, "pax-web-jsp");
 	}
 
+	/** Feature that installs Pax Web with Jetty, depending on the tested Jakarta EE version */
+	protected static String jettyFeature() {
+		return "ee11".equals(JETTY_EE) ? "pax-web-http-jetty-ee11" : "pax-web-http-jetty";
+	}
+
 	public Option[] jettyConfig() {
 		return combine(baseConfigure(),
-				features(paxWebFeatures, "pax-web-http-jetty", "pax-web-war", "pax-web-whiteboard"));
+				features(paxWebFeatures, jettyFeature(), "pax-web-war", "pax-web-whiteboard"));
 	}
 
 	public Option[] jettyHttp2Config() {
 		return combine(baseConfigure(),
-				features(paxWebFeatures, "pax-web-http-jetty", "pax-web-jetty-http2", "pax-web-war", "pax-web-whiteboard"));
+				features(paxWebFeatures, jettyFeature(), "pax-web-jetty-http2", "pax-web-war", "pax-web-whiteboard"));
 	}
 
 	public Option[] tomcatConfig() {

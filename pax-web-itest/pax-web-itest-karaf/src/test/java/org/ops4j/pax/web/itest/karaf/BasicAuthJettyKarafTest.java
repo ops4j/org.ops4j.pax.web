@@ -22,8 +22,6 @@ import org.ops4j.pax.exam.Option;
 import org.ops4j.pax.exam.karaf.options.KarafDistributionConfigurationFileReplacementOption;
 import org.ops4j.pax.exam.options.MavenArtifactProvisionOption;
 
-import static org.ops4j.pax.exam.Constants.START_LEVEL_TEST_BUNDLE;
-import static org.ops4j.pax.exam.CoreOptions.mavenBundle;
 import static org.ops4j.pax.exam.OptionUtils.combine;
 
 public class BasicAuthJettyKarafTest extends AuthBaseKarafTest {
@@ -33,8 +31,7 @@ public class BasicAuthJettyKarafTest extends AuthBaseKarafTest {
 		Option[] basicOptions = combine(jettyConfig(), paxWebJsp());
 		// this will install a fragment attached to pax-web-jetty bundle, so it can find "jetty.xml" resource
 		// used to alter the Jetty server
-		MavenArtifactProvisionOption auth = mavenBundle("org.ops4j.pax.web.samples", "auth-config-fragment-jetty")
-				.versionAsInProject().startLevel(START_LEVEL_TEST_BUNDLE - 1).noStart();
+		MavenArtifactProvisionOption auth = paxWebJettyFragment("auth-config-fragment-jetty");
 		KarafDistributionConfigurationFileReplacementOption realm
 				= new KarafDistributionConfigurationFileReplacementOption("target/test-classes/realm.properties",
 				new File("target/test-classes/auth/realm.properties"));
