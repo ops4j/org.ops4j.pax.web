@@ -23,8 +23,6 @@ import org.ops4j.pax.exam.options.MavenArtifactProvisionOption;
 import org.ops4j.pax.web.itest.container.whiteboard.AbstractWhiteboardVirtualHostsIntegrationTest;
 import org.ops4j.pax.web.service.PaxWebConfig;
 
-import static org.ops4j.pax.exam.Constants.START_LEVEL_TEST_BUNDLE;
-import static org.ops4j.pax.exam.CoreOptions.mavenBundle;
 import static org.ops4j.pax.exam.CoreOptions.systemProperty;
 import static org.ops4j.pax.exam.OptionUtils.combine;
 
@@ -40,8 +38,7 @@ public class WhiteboardVirtualHostsIntegrationTest extends AbstractWhiteboardVir
 		Option[] serverOptions = combine(baseConfigure(), paxWebJetty());
 		// this will install a fragment attached to pax-web-jetty bundle, so it can find "jetty.xml" resource
 		// used to alter the Jetty server
-		MavenArtifactProvisionOption config = mavenBundle("org.ops4j.pax.web.samples", "config-fragment-jetty")
-				.versionAsInProject().startLevel(START_LEVEL_TEST_BUNDLE - 1).noStart();
+		MavenArtifactProvisionOption config = paxWebJettyFragment("config-fragment-jetty");
 		Option[] otherConfig = combine(serverOptions, config,
 				systemProperty(PaxWebConfig.PID_CFG_CONNECTOR_LIST).value("custom"));
 		return combine(otherConfig, paxWebExtenderWhiteboard());

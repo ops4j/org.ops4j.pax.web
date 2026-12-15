@@ -57,6 +57,9 @@ public class Utils {
 
 	private static final Bundle BUNDLE = FrameworkUtil.getBundle(Utils.class);
 
+	private static final String JETTY_EE10_WEBSOCKET_BUNDLE = "org.eclipse.jetty.ee10.websocket.jakarta.server";
+	private static final String JETTY_EE11_WEBSOCKET_BUNDLE = "org.eclipse.jetty.ee11.websocket.jakarta.server";
+
 	private Utils() { }
 
 	public static boolean same(Dictionary<String, ?> cfg1, Dictionary<String, ?> cfg2) {
@@ -501,7 +504,10 @@ public class Utils {
 	/**
 	 * Specialized method that's used to add Jetty WebSocket bundle that we know to contain required
 	 * {@link jakarta.servlet.ServletContainerInitializer} services.
-	 * Jetty has websocket related SCI in jetty-ee10-websocket-jakarta-server
+	 * Jetty has websocket related SCI in jetty-ee10-websocket-jakarta-server or, when pax-web-jetty-ee11 is used
+	 * instead of pax-web-jetty, in jetty-ee11-websocket-jakarta-server.
+	 * The bundle is selected by the Pax Web bundle and not by the presence of the Jetty bundle, because other
+	 * (not related to Pax Web) Jetty server may be installed in the same framework.
 	 * @param bundle
 	 * @return
 	 */
@@ -510,13 +516,31 @@ public class Utils {
 		if (ctx == null) {
 			return null;
 		}
-		Bundle[] bundles = new Bundle[] { null, null };
+		Bundle ee10 = null;
+		Bundle ee11 = null;
+		boolean paxWebJettyEE11 = false;
 		for (Bundle b : ctx.getBundles()) {
-			if ("org.eclipse.jetty.ee10.websocket.jakarta.server".equals(b.getSymbolicName())) {
-				return b;
+			if (JETTY_EE10_WEBSOCKET_BUNDLE.equals(b.getSymbolicName())) {
+				ee10 = b;
+			} else if (JETTY_EE11_WEBSOCKET_BUNDLE.equals(b.getSymbolicName())) {
+				ee11 = b;
+			} else if ("org.ops4j.pax.web.pax-web-jetty-ee11".equals(b.getSymbolicName())) {
+				paxWebJettyEE11 = true;
 			}
 		}
-		return null;
+		return paxWebJettyEE11 ? ee11 : ee10;
+	}
+
+	/**
+	 * Returns a name of WebSocket related {@link jakarta.servlet.ServletContainerInitializer} class from the bundle
+	 * returned by {@link #getJettyWebSocketBundle(Bundle)}.
+	 * @param jettyWebSocketBundle
+	 * @return
+	 */
+	public static String getJettyWebSocketSCIClass(Bundle jettyWebSocketBundle) {
+		return JETTY_EE11_WEBSOCKET_BUNDLE.equals(jettyWebSocketBundle.getSymbolicName())
+				? PaxWebConstants.DEFAULT_WEBSOCKET_JETTY_EE11_SCI_CLASS
+				: PaxWebConstants.DEFAULT_WEBSOCKET_JETTY_SCI_CLASS;
 	}
 
 	/**

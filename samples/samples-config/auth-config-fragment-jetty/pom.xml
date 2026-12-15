@@ -44,6 +44,22 @@
 						<Fragment-Host>org.ops4j.pax.web.pax-web-jetty</Fragment-Host>
 					</instructions>
 				</configuration>
+				<executions>
+					<execution>
+						<!-- the same fragment for pax-web-jetty-ee11 -->
+						<id>bundle-ee11</id>
+						<phase>package</phase>
+						<goals>
+							<goal>bundle</goal>
+						</goals>
+						<configuration>
+							<classifier>ee11</classifier>
+							<instructions>
+								<Fragment-Host>org.ops4j.pax.web.pax-web-jetty-ee11</Fragment-Host>
+							</instructions>
+						</configuration>
+					</execution>
+				</executions>
 			</plugin>
 		</plugins>
 	</build>

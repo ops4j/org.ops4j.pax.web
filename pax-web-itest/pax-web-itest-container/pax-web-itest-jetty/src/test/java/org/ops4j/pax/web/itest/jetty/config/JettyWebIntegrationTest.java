@@ -25,8 +25,6 @@ import org.ops4j.pax.exam.options.MavenArtifactProvisionOption;
 import org.ops4j.pax.web.itest.container.AbstractContainerTestBase;
 import org.ops4j.pax.web.itest.utils.client.HttpTestClientFactory;
 
-import static org.ops4j.pax.exam.Constants.START_LEVEL_TEST_BUNDLE;
-import static org.ops4j.pax.exam.CoreOptions.mavenBundle;
 import static org.ops4j.pax.exam.OptionUtils.combine;
 
 /**
@@ -41,8 +39,7 @@ public class JettyWebIntegrationTest extends AbstractContainerTestBase {
 		Option[] jspOptions = combine(serverOptions, paxWebJsp());
 		// this will install a fragment attached to pax-web-jetty bundle, so it can find "jetty.xml" resource
 		// used to alter the Jetty server
-		MavenArtifactProvisionOption config = mavenBundle("org.ops4j.pax.web.samples", "config-fragment-jetty")
-				.versionAsInProject().startLevel(START_LEVEL_TEST_BUNDLE - 1).noStart();
+		MavenArtifactProvisionOption config = paxWebJettyFragment("config-fragment-jetty");
 		Option[] authOptions = combine(jspOptions, config);
 		return combine(authOptions, paxWebExtenderWar());
 	}

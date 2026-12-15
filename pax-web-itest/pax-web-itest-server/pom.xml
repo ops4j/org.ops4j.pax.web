@@ -55,6 +55,9 @@
 					<forkCount>1</forkCount>
 					<reuseForks>false</reuseForks>
 					<trimStackTrace>false</trimStackTrace>
+					<systemPropertyVariables>
+						<jetty.ee>${jetty.ee}</jetty.ee>
+					</systemPropertyVariables>
 				</configuration>
 			</plugin>
 
@@ -98,7 +101,7 @@
 
 		<dependency>
 			<groupId>org.ops4j.pax.web</groupId>
-			<artifactId>pax-web-jetty</artifactId>
+			<artifactId>${pax-web-jetty.artifactId}</artifactId>
 			<scope>test</scope>
 		</dependency>
 		<dependency>
@@ -206,13 +209,13 @@
 			<scope>test</scope>
 		</dependency>
 		<dependency>
-			<groupId>org.eclipse.jetty.ee10.websocket</groupId>
-			<artifactId>jetty-ee10-websocket-jakarta-common</artifactId>
+			<groupId>org.eclipse.jetty.${jetty.ee}.websocket</groupId>
+			<artifactId>jetty-${jetty.ee}-websocket-jakarta-common</artifactId>
 			<scope>test</scope>
 		</dependency>
 		<dependency>
-			<groupId>org.eclipse.jetty.ee10.websocket</groupId>
-			<artifactId>jetty-ee10-websocket-jakarta-server</artifactId>
+			<groupId>org.eclipse.jetty.${jetty.ee}.websocket</groupId>
+			<artifactId>jetty-${jetty.ee}-websocket-jakarta-server</artifactId>
 			<scope>test</scope>
 			<exclusions>
 				<exclusion>

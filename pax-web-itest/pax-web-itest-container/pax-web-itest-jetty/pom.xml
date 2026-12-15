@@ -54,7 +54,7 @@
 
 		<dependency>
 			<groupId>org.ops4j.pax.web</groupId>
-			<artifactId>pax-web-jetty</artifactId>
+			<artifactId>${pax-web-jetty.artifactId}</artifactId>
 			<scope>test</scope>
 		</dependency>
 		<dependency>
@@ -153,8 +153,8 @@
 			<scope>runtime</scope>
 		</dependency>
 		<dependency>
-			<groupId>org.eclipse.jetty.ee10</groupId>
-			<artifactId>jetty-ee10-servlet</artifactId>
+			<groupId>org.eclipse.jetty.${jetty.ee}</groupId>
+			<artifactId>jetty-${jetty.ee}-servlet</artifactId>
 			<scope>runtime</scope>
 		</dependency>
 		<dependency>
@@ -163,8 +163,8 @@
 			<scope>runtime</scope>
 		</dependency>
 		<dependency>
-			<groupId>org.eclipse.jetty.ee10</groupId>
-			<artifactId>jetty-ee10-annotations</artifactId>
+			<groupId>org.eclipse.jetty.${jetty.ee}</groupId>
+			<artifactId>jetty-${jetty.ee}-annotations</artifactId>
 			<scope>runtime</scope>
 		</dependency>
 		<dependency>
@@ -188,8 +188,8 @@
 			<scope>runtime</scope>
 		</dependency>
 		<dependency>
-			<groupId>org.eclipse.jetty.ee10</groupId>
-			<artifactId>jetty-ee10-webapp</artifactId>
+			<groupId>org.eclipse.jetty.${jetty.ee}</groupId>
+			<artifactId>jetty-${jetty.ee}-webapp</artifactId>
 			<scope>runtime</scope>
 		</dependency>
 <!--		<dependency>-->
@@ -223,18 +223,28 @@
 			<scope>runtime</scope>
 		</dependency>
 		<dependency>
-			<groupId>org.eclipse.jetty.ee10.websocket</groupId>
-			<artifactId>jetty-ee10-websocket-servlet</artifactId>
+			<groupId>org.eclipse.jetty.${jetty.ee}.websocket</groupId>
+			<artifactId>jetty-${jetty.ee}-websocket-servlet</artifactId>
 			<scope>runtime</scope>
 		</dependency>
 		<dependency>
-			<groupId>org.eclipse.jetty.ee10.websocket</groupId>
-			<artifactId>jetty-ee10-websocket-jakarta-common</artifactId>
+			<groupId>org.eclipse.jetty.${jetty.ee}.websocket</groupId>
+			<artifactId>jetty-${jetty.ee}-websocket-jakarta-common</artifactId>
 			<scope>runtime</scope>
 		</dependency>
 		<dependency>
-			<groupId>org.eclipse.jetty.ee10.websocket</groupId>
-			<artifactId>jetty-ee10-websocket-jetty-server</artifactId>
+			<groupId>org.eclipse.jetty.${jetty.ee}.websocket</groupId>
+			<artifactId>jetty-${jetty.ee}-websocket-jakarta-client</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.eclipse.jetty.${jetty.ee}.websocket</groupId>
+			<artifactId>jetty-${jetty.ee}-websocket-jakarta-server</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.eclipse.jetty.${jetty.ee}.websocket</groupId>
+			<artifactId>jetty-${jetty.ee}-websocket-jetty-server</artifactId>
 			<scope>runtime</scope>
 		</dependency>
 

@@ -22,8 +22,6 @@ import org.ops4j.pax.exam.junit.PaxExam;
 import org.ops4j.pax.exam.options.MavenArtifactProvisionOption;
 import org.ops4j.pax.web.itest.container.httpservice.AbstractDoubleHttpServiceProcessingIntegrationTest;
 
-import static org.ops4j.pax.exam.Constants.START_LEVEL_TEST_BUNDLE;
-import static org.ops4j.pax.exam.CoreOptions.mavenBundle;
 import static org.ops4j.pax.exam.OptionUtils.combine;
 
 @RunWith(PaxExam.class)
@@ -34,8 +32,7 @@ public class DoubleHttpServiceProcessingIntegrationTest extends AbstractDoubleHt
 		Option[] serverOptions = combine(baseConfigure(), paxWebJetty());
 		Option[] configOptions = combine(serverOptions, configAdmin());
 		Option[] extenderOptions = combine(configOptions, paxWebExtenderWhiteboard());
-		MavenArtifactProvisionOption auth = mavenBundle("org.ops4j.pax.web.samples", "auth-config-fragment-jetty")
-				.versionAsInProject().startLevel(START_LEVEL_TEST_BUNDLE - 1).noStart();
+		MavenArtifactProvisionOption auth = paxWebJettyFragment("auth-config-fragment-jetty");
 		return combine(extenderOptions, auth);
 	}
 

@@ -35,6 +35,12 @@
 
 	<description>Integration test base module for Pax Web</description>
 
+	<properties>
+		<!-- Jakarta EE version used in Jetty tests - see jetty-ee11 profile -->
+		<jetty.ee>ee10</jetty.ee>
+		<pax-web-jetty.artifactId>pax-web-jetty</pax-web-jetty.artifactId>
+	</properties>
+
 	<modules>
 		<module>pax-web-itest-utils</module>
 		<module>pax-web-itest-common</module>
@@ -46,6 +52,14 @@
 	</modules>
 
 	<profiles>
+		<profile>
+			<!-- runs Jetty tests using pax-web-jetty-ee11 instead of pax-web-jetty -->
+			<id>jetty-ee11</id>
+			<properties>
+				<jetty.ee>ee11</jetty.ee>
+				<pax-web-jetty.artifactId>pax-web-jetty-ee11</pax-web-jetty.artifactId>
+			</properties>
+		</profile>
 		<profile>
 			<id>equinox</id>
 			<activation>

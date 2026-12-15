@@ -78,6 +78,7 @@ public class WebContainerWebSocketsTest extends MultiContainerTestSupport {
 		// configure all WebSocket bundles, so we can test if the target runtime filters out non-relevant SCIs
 		when(sample1.getBundleContext().getBundles()).thenReturn(new Bundle[] {
 				wsGenericBundle,
+				paxWebJettyBundle,
 				wsJettyBundle,
 				wsTomcatBundle,
 				wsUndertowBundle
@@ -229,6 +230,7 @@ public class WebContainerWebSocketsTest extends MultiContainerTestSupport {
 		// configure all WebSocket bundles, so we can test if the target runtime filters out non-relevant SCIs
 		when(sample1.getBundleContext().getBundles()).thenReturn(new Bundle[] {
 				wsGenericBundle,
+				paxWebJettyBundle,
 				wsJettyBundle,
 				wsTomcatBundle,
 				wsUndertowBundle

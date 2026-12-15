@@ -22,8 +22,6 @@ import org.ops4j.pax.exam.junit.PaxExam;
 import org.ops4j.pax.exam.options.MavenArtifactProvisionOption;
 import org.ops4j.pax.web.itest.container.war.AbstractWarVirtualHostsIntegrationTest;
 
-import static org.ops4j.pax.exam.Constants.START_LEVEL_TEST_BUNDLE;
-import static org.ops4j.pax.exam.CoreOptions.mavenBundle;
 import static org.ops4j.pax.exam.OptionUtils.combine;
 
 /**
@@ -40,8 +38,7 @@ public class WarVirtualHostsIntegrationTest extends AbstractWarVirtualHostsInteg
 		Option[] serverOptions = combine(baseConfigure(), paxWebJetty());
 		// this will install a fragment attached to pax-web-jetty bundle, so it can find "jetty.xml" resource
 		// used to alter the Jetty server
-		MavenArtifactProvisionOption config = mavenBundle("org.ops4j.pax.web.samples", "config-fragment-jetty")
-				.versionAsInProject().startLevel(START_LEVEL_TEST_BUNDLE - 1).noStart();
+		MavenArtifactProvisionOption config = paxWebJettyFragment("config-fragment-jetty");
 		Option[] authOptions = combine(serverOptions, config);
 		return combine(authOptions, paxWebExtenderWar());
 	}
