@@ -27,13 +27,13 @@ import jakarta.servlet.ServletResponse;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import org.eclipse.jetty.ee10.servlet.DefaultServlet;
-import org.eclipse.jetty.ee10.servlet.FilterHolder;
-import org.eclipse.jetty.ee10.servlet.ServletContextHandler;
-import org.eclipse.jetty.ee10.servlet.ServletHandler;
-import org.eclipse.jetty.ee10.servlet.ServletHolder;
-import org.eclipse.jetty.ee10.servlet.ServletMapping;
-import org.eclipse.jetty.ee10.webapp.WebAppContext;
+import org.eclipse.jetty.ee11.servlet.DefaultServlet;
+import org.eclipse.jetty.ee11.servlet.FilterHolder;
+import org.eclipse.jetty.ee11.servlet.ServletContextHandler;
+import org.eclipse.jetty.ee11.servlet.ServletHandler;
+import org.eclipse.jetty.ee11.servlet.ServletHolder;
+import org.eclipse.jetty.ee11.servlet.ServletMapping;
+import org.eclipse.jetty.ee11.webapp.WebAppContext;
 import org.eclipse.jetty.http.HttpHeader;
 import org.eclipse.jetty.server.Connector;
 import org.eclipse.jetty.server.Handler;
@@ -166,13 +166,13 @@ public class EmbeddedJettyTest {
 		connector.setPort(0);
 		server.setConnectors(new Connector[] { connector });
 
-		// empty ServletHandler has empty org.eclipse.jetty.ee10.servlet.ServletHandler._servletMappings
-		// so (if org.eclipse.jetty.ee10.servlet.ServletHandler._ensureDefaultServlet == true),
-		// org.eclipse.jetty.ee10.servlet.ServletHandler.Default404Servlet is mapped to "/"
+		// empty ServletHandler has empty org.eclipse.jetty.ee11.servlet.ServletHandler._servletMappings
+		// so (if org.eclipse.jetty.ee11.servlet.ServletHandler._ensureDefaultServlet == true),
+		// org.eclipse.jetty.ee11.servlet.ServletHandler.Default404Servlet is mapped to "/"
 		ServletHandler handler = new ServletHandler();
 		handler.setEnsureDefaultServlet(false);
 
-		// this method just adds servlet to org.eclipse.jetty.ee10.servlet.ServletHandler._servlets, it's not enough
+		// this method just adds servlet to org.eclipse.jetty.ee11.servlet.ServletHandler._servlets, it's not enough
 		// servlet needs a name (in ServletHolder) to allow its mapping
 		handler.addServlet(new ServletHolder("default-servlet", new HttpServlet() {
 			@Override
@@ -196,7 +196,7 @@ public class EmbeddedJettyTest {
 			server.start();
 			fail();
 		} catch (IllegalStateException ignored) {
-			// In Jetty 12 for EE10 you can't use ServletHandler without ServletContextHandler
+			// In Jetty 12 for EE11 you can't use ServletHandler without ServletContextHandler
 		}
 	}
 
@@ -473,7 +473,7 @@ public class EmbeddedJettyTest {
 				resp.getWriter().write("OK1\n");
 				resp.getWriter().close();
 
-				// can't add new servlet - org.eclipse.jetty.ee10.servlet.ServletContextHandler$ServletContextApi.checkDynamic()
+				// can't add new servlet - org.eclipse.jetty.ee11.servlet.ServletContextHandler$ServletContextApi.checkDynamic()
 				// prevents it
 //				req.getServletContext().addServlet("new-servlet", new HttpServlet() {
 //					@Override
@@ -692,8 +692,8 @@ public class EmbeddedJettyTest {
 		ContextHandlerCollection chc = new ContextHandlerCollection();
 
 		// and finally an extension of ServletContextHandler - WebAppContext, which is again a ServletContextHandler
-		// but objects (filters, servlets, ...) are added by org.eclipse.jetty.ee10.webapp.Configuration and
-		// org.eclipse.jetty.ee10.webapp.DescriptorProcessor processors
+		// but objects (filters, servlets, ...) are added by org.eclipse.jetty.ee11.webapp.Configuration and
+		// org.eclipse.jetty.ee11.webapp.DescriptorProcessor processors
 		WebAppContext wac1 = new WebAppContext();
 		wac1.setContextPath("/app1");
 		// by default, null path info is not allowed and redirect (with added "/") is sent when requesting just
@@ -703,36 +703,36 @@ public class EmbeddedJettyTest {
 		// specialized context handler manually
 		chc.addHandler(wac1);
 
-		// org.eclipse.jetty.ee10.webapp.StandardDescriptorProcessor.end() just adds 4 component lists to WebAppContext's
-		// org.eclipse.jetty.ee10.servlet.ServletContextHandler._servletHandler:
+		// org.eclipse.jetty.ee11.webapp.StandardDescriptorProcessor.end() just adds 4 component lists to WebAppContext's
+		// org.eclipse.jetty.ee11.servlet.ServletContextHandler._servletHandler:
 		// - servlets
 		// - filters
 		// - servlet mappings
 		// - filter mappings
 		//
-		// when WebAppContext.doStart() calls org.eclipse.jetty.ee10.webapp.WebAppContext.preConfigure(), all
-		// org.eclipse.jetty.ee10.webapp.WebAppContext._configurations.__known are turned into actual configurators
+		// when WebAppContext.doStart() calls org.eclipse.jetty.ee11.webapp.WebAppContext.preConfigure(), all
+		// org.eclipse.jetty.ee11.webapp.WebAppContext._configurations.__known are turned into actual configurators
 		// default configuration classes are:
 		// __known = {java.util.ArrayList@4215}  size = 13
-		//  0 = {org.eclipse.jetty.ee10.webapp.JmxConfiguration@4241}
-		//  1 = {org.eclipse.jetty.ee10.webapp.WebInfConfiguration@4242}
-		//  2 = {org.eclipse.jetty.ee10.webapp.WebXmlConfiguration@4243}
-		//  3 = {org.eclipse.jetty.ee10.webapp.MetaInfConfiguration@4244}
-		//  4 = {org.eclipse.jetty.ee10.webapp.FragmentConfiguration@4245}
-		//  5 = {org.eclipse.jetty.ee10.plus.webapp.EnvConfiguration@4246}
-		//  6 = {org.eclipse.jetty.ee10.plus.webapp.PlusConfiguration@4247}
-		//  7 = {org.eclipse.jetty.ee10.webapp.JaasConfiguration@4248}
-		//  8 = {org.eclipse.jetty.ee10.webapp.JndiConfiguration@4249}
-		//  9 = {org.eclipse.jetty.ee10.websocket.jakarta.server.config.JakartaWebSocketConfiguration@4250}
-		//  10 = {org.eclipse.jetty.ee10.webapp.WebAppConfiguration@4251}
-		//  11 = {org.eclipse.jetty.ee10.annotations.AnnotationConfiguration@4252}
-		//  12 = {org.eclipse.jetty.ee10.webapp.JettyWebXmlConfiguration@4253}
+		//  0 = {org.eclipse.jetty.ee11.webapp.JmxConfiguration@4241}
+		//  1 = {org.eclipse.jetty.ee11.webapp.WebInfConfiguration@4242}
+		//  2 = {org.eclipse.jetty.ee11.webapp.WebXmlConfiguration@4243}
+		//  3 = {org.eclipse.jetty.ee11.webapp.MetaInfConfiguration@4244}
+		//  4 = {org.eclipse.jetty.ee11.webapp.FragmentConfiguration@4245}
+		//  5 = {org.eclipse.jetty.ee11.plus.webapp.EnvConfiguration@4246}
+		//  6 = {org.eclipse.jetty.ee11.plus.webapp.PlusConfiguration@4247}
+		//  7 = {org.eclipse.jetty.ee11.webapp.JaasConfiguration@4248}
+		//  8 = {org.eclipse.jetty.ee11.webapp.JndiConfiguration@4249}
+		//  9 = {org.eclipse.jetty.ee11.websocket.jakarta.server.config.JakartaWebSocketConfiguration@4250}
+		//  10 = {org.eclipse.jetty.ee11.webapp.WebAppConfiguration@4251}
+		//  11 = {org.eclipse.jetty.ee11.annotations.AnnotationConfiguration@4252}
+		//  12 = {org.eclipse.jetty.ee11.webapp.JettyWebXmlConfiguration@4253}
 		wac1.setConfigurationClasses(new String[] {
-				"org.eclipse.jetty.ee10.webapp.WebXmlConfiguration"
+				"org.eclipse.jetty.ee11.webapp.WebXmlConfiguration"
 		});
 
 		// to impact WebXmlConfiguration, we need few settings
-		wac1.setDefaultsDescriptor(null); // to override "org/eclipse/jetty/ee10/webapp/webdefault-ee10.xml"
+		wac1.setDefaultsDescriptor(null); // to override "org/eclipse/jetty/ee11/webapp/webdefault-ee11.xml"
 
 		// prepare pure web.xml without any web app structure
 		File webXml = new File("target/web-" + UUID.randomUUID() + ".xml");
@@ -777,7 +777,7 @@ public class EmbeddedJettyTest {
 		//  - populates org.eclipse.jetty.webapp.StandardDescriptorProcessor._servletMappings with existing servlets
 		//    from ServletContextHandler._servletHandler
 		//
-		// org.eclipse.jetty.ee10.webapp.StandardDescriptorProcessor.visit() calls one of 21 visitors:
+		// org.eclipse.jetty.ee11.webapp.StandardDescriptorProcessor.visit() calls one of 21 visitors:
 		// _visitors = {java.util.HashMap@3830}  size = 21
 		//  - "context-param" -> StandardDescriptorProcessor.visitContextParam()
 		//  - (NEW) "default-context-path" -> StandardDescriptorProcessor.visitDefaultContextPath()

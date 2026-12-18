@@ -19,7 +19,7 @@
 <!DOCTYPE Configure PUBLIC "-//Jetty//Configure//EN" "https://www.eclipse.org/jetty/configure_10_0.dtd">
 <Configure id="Context">
 	<!--
-		will call org.eclipse.jetty.ee10.servlet.ServletContextHandler.setMaxFormContentSize()
+		will call org.eclipse.jetty.ee11.servlet.ServletContextHandler.setMaxFormContentSize()
 		on org.ops4j.pax.web.service.jetty.internal.PaxWebServletContextHandler object
 	-->
 	<Set name="maxFormContentSize" type="int">42</Set>

@@ -18,9 +18,9 @@ package org.ops4j.pax.web.service.jetty.internal.web;
 import jakarta.servlet.ServletContext;
 import jakarta.servlet.ServletException;
 
-import org.eclipse.jetty.ee10.servlet.DefaultServlet;
-import org.eclipse.jetty.ee10.servlet.ResourceServlet;
-import org.eclipse.jetty.ee10.servlet.ServletContextHandler;
+import org.eclipse.jetty.ee11.servlet.DefaultServlet;
+import org.eclipse.jetty.ee11.servlet.ResourceServlet;
+import org.eclipse.jetty.ee11.servlet.ServletContextHandler;
 import org.eclipse.jetty.http.content.ValidatingCachingHttpContentFactory;
 import org.eclipse.jetty.server.ResourceService;
 import org.eclipse.jetty.util.resource.PathResource;

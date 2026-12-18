@@ -48,7 +48,7 @@ public abstract class AbstractWebSocketIntegrationTest extends AbstractContainer
 
 	@Before
 	public void setUp() throws Exception {
-		// Jetty uses org.eclipse.jetty.ee10.websocket.jakarta.server.config.JakartaWebSocketServletContainerInitializer SCI that handles:
+		// Jetty uses org.eclipse.jetty.ee11.websocket.jakarta.server.config.JakartaWebSocketServletContainerInitializer SCI that handles:
 		//  - classes implementing jakarta.websocket.server.ServerApplicationConfig
 		//  - classes implementing jakarta.websocket.Endpoint
 		//  - classes annotated with @jakarta.websocket.server.ServerEndpoint

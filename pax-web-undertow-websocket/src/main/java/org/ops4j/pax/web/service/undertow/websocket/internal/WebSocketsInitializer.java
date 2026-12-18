@@ -55,7 +55,7 @@ public class WebSocketsInitializer implements ServletContainerInitializer {
         }
 
         // inspired by Tomcat's org.apache.tomcat.websocket.server.WsSci and
-        // Jetty's org.eclipse.jetty.ee10.websocket.jakarta.server.config.JakartaWebSocketServletContainerInitializer
+        // Jetty's org.eclipse.jetty.ee11.websocket.jakarta.server.config.JakartaWebSocketServletContainerInitializer
 
         Set<Class<?>> annotatedEndpointClasses = new HashSet<>();
         Set<Class<? extends Endpoint>> conigurableEndpoints = new HashSet<>();

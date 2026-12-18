@@ -43,9 +43,9 @@ import org.eclipse.jetty.server.HttpConnectionFactory;
 import org.eclipse.jetty.server.Server;
 import org.eclipse.jetty.server.ServerConnector;
 import org.eclipse.jetty.server.handler.ContextHandlerCollection;
-import org.eclipse.jetty.ee10.servlet.DefaultServlet;
-import org.eclipse.jetty.ee10.servlet.ServletContextHandler;
-import org.eclipse.jetty.ee10.websocket.jakarta.server.config.JakartaWebSocketServletContainerInitializer ;
+import org.eclipse.jetty.ee11.servlet.DefaultServlet;
+import org.eclipse.jetty.ee11.servlet.ServletContextHandler;
+import org.eclipse.jetty.ee11.websocket.jakarta.server.config.JakartaWebSocketServletContainerInitializer ;
 import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -77,8 +77,8 @@ public class EmbeddedJettyWebSocketsTest {
 		Set<Class<?>> classes = new HashSet<>();
 		classes.add(MyServerApplicationConfig.class);
 		classes.add(MyAnnotatedEndpoint.class);
-		// org.eclipse.jetty.ee10.websocket.jakarta.server.config.JakartaWebSocketServletContainerInitializer is from
-		// org.eclipse.jetty.ee10.websocket/jetty-ee10-websocket-jakarta-server
+		// org.eclipse.jetty.ee11.websocket.jakarta.server.config.JakartaWebSocketServletContainerInitializer is from
+		// org.eclipse.jetty.ee11.websocket/jetty-ee11-websocket-jakarta-server
 		sch.addServletContainerInitializer(new JakartaWebSocketServletContainerInitializer(), classes.toArray(new Class[0]));
 
 		server.start();
@@ -104,7 +104,7 @@ public class EmbeddedJettyWebSocketsTest {
 				URI.create("ws://localhost:" + port + "/endpoint1"));
 
 		ServerContainer sc = (ServerContainer) sch.getServletContext().getAttribute(ServerContainer.class.getName());
-		assertThat(sc.getClass().getName()).isEqualTo("org.eclipse.jetty.ee10.websocket.jakarta.server.JakartaWebSocketServerContainer");
+		assertThat(sc.getClass().getName()).isEqualTo("org.eclipse.jetty.ee11.websocket.jakarta.server.JakartaWebSocketServerContainer");
 		sc.addEndpoint(MyAnnotatedEndpoint.class);
 
 		container.connectToServer(new MyClientEndpoint("c2"), config,
