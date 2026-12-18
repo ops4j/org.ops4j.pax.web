@@ -317,8 +317,8 @@ public abstract class AbstractControlledTestBase {
 						.artifactId("jetty-server").versionAsInProject(),
 				mavenBundle().groupId("org.eclipse.jetty")
 						.artifactId("jetty-xml").versionAsInProject(),
-				mavenBundle().groupId("org.eclipse.jetty.ee10")
-						.artifactId("jetty-ee10-servlet").versionAsInProject(),
+				mavenBundle().groupId("org.eclipse.jetty.ee11")
+						.artifactId("jetty-ee11-servlet").versionAsInProject(),
 				mavenBundle().groupId("org.eclipse.jetty")
 						.artifactId("jetty-session").versionAsInProject(),
 				mavenBundle().groupId("org.eclipse.jetty")
@@ -364,16 +364,16 @@ public abstract class AbstractControlledTestBase {
 						.artifactId("jetty-client").versionAsInProject(),
 				mavenBundle().groupId("org.eclipse.jetty")
 						.artifactId("jetty-alpn-client").versionAsInProject(),
-				mavenBundle().groupId("org.eclipse.jetty.ee10.websocket")
-						.artifactId("jetty-ee10-websocket-jakarta-common").versionAsInProject(),
-				mavenBundle().groupId("org.eclipse.jetty.ee10.websocket")
-						.artifactId("jetty-ee10-websocket-jakarta-client").versionAsInProject(),
+				mavenBundle().groupId("org.eclipse.jetty.ee11.websocket")
+						.artifactId("jetty-ee11-websocket-jakarta-common").versionAsInProject(),
+				mavenBundle().groupId("org.eclipse.jetty.ee11.websocket")
+						.artifactId("jetty-ee11-websocket-jakarta-client").versionAsInProject(),
 				mavenBundle().groupId("org.eclipse.jetty.ee")
 						.artifactId("jetty-ee-webapp").versionAsInProject(),
-				mavenBundle().groupId("org.eclipse.jetty.ee10")
-						.artifactId("jetty-ee10-webapp").versionAsInProject(),
-				mavenBundle().groupId("org.eclipse.jetty.ee10.websocket")
-						.artifactId("jetty-ee10-websocket-jakarta-server").versionAsInProject(),
+				mavenBundle().groupId("org.eclipse.jetty.ee11")
+						.artifactId("jetty-ee11-webapp").versionAsInProject(),
+				mavenBundle().groupId("org.eclipse.jetty.ee11.websocket")
+						.artifactId("jetty-ee11-websocket-jakarta-server").versionAsInProject(),
 //				mavenBundle().groupId("org.eclipse.jetty.websocket")
 //						.artifactId("websocket-jetty-api").versionAsInProject(),
 				mavenBundle().groupId("org.eclipse.jetty.websocket")
@@ -382,8 +382,8 @@ public abstract class AbstractControlledTestBase {
 						.artifactId("jetty-websocket-core-client").versionAsInProject(),
 				mavenBundle().groupId("org.eclipse.jetty.websocket")
 						.artifactId("jetty-websocket-core-server").versionAsInProject(),
-				mavenBundle().groupId("org.eclipse.jetty.ee10.websocket")
-						.artifactId("jetty-ee10-websocket-servlet").versionAsInProject(),
+				mavenBundle().groupId("org.eclipse.jetty.ee11.websocket")
+						.artifactId("jetty-ee11-websocket-servlet").versionAsInProject(),
 				mavenBundle("org.apache.aries.spifly", "org.apache.aries.spifly.dynamic.bundle")
 						.versionAsInProject().startLevel(START_LEVEL_TEST_BUNDLE - 1),
 				mavenBundle("org.ow2.asm", "asm")

@@ -587,8 +587,8 @@
 					<version>${dependency.org.ops4j.pax.exam}</version>
 				</plugin>
 				<plugin>
-					<groupId>org.eclipse.jetty.ee10</groupId>
-					<artifactId>jetty-ee10-jspc-maven-plugin</artifactId>
+					<groupId>org.eclipse.jetty.ee11</groupId>
+					<artifactId>jetty-ee11-jspc-maven-plugin</artifactId>
 					<version>${dependency.org.eclipse.jetty}</version>
 				</plugin>
 
@@ -2079,8 +2079,8 @@
 				<scope>import</scope>
 			</dependency>
 			<dependency>
-				<groupId>org.eclipse.jetty.ee10</groupId>
-				<artifactId>jetty-ee10-bom</artifactId>
+				<groupId>org.eclipse.jetty.ee11</groupId>
+				<artifactId>jetty-ee11-bom</artifactId>
 				<version>${dependency.org.eclipse.jetty}</version>
 				<type>pom</type>
 				<scope>import</scope>

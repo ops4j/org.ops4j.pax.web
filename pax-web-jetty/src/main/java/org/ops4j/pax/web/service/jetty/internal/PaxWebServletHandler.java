@@ -32,17 +32,17 @@ import jakarta.servlet.ServletContext;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 
-import org.eclipse.jetty.ee10.servlet.ServletContextRequest;
+import org.eclipse.jetty.ee11.servlet.ServletContextRequest;
 import org.eclipse.jetty.security.UserIdentity;
 import org.eclipse.jetty.security.UserPrincipal;
 import org.eclipse.jetty.security.authentication.LoginAuthenticator;
 import org.eclipse.jetty.server.Request;
-import org.eclipse.jetty.ee10.servlet.FilterHolder;
-import org.eclipse.jetty.ee10.servlet.FilterMapping;
-import org.eclipse.jetty.ee10.servlet.ListenerHolder;
-import org.eclipse.jetty.ee10.servlet.ServletHandler;
-import org.eclipse.jetty.ee10.servlet.ServletHolder;
-import org.eclipse.jetty.ee10.servlet.ServletMapping;
+import org.eclipse.jetty.ee11.servlet.FilterHolder;
+import org.eclipse.jetty.ee11.servlet.FilterMapping;
+import org.eclipse.jetty.ee11.servlet.ListenerHolder;
+import org.eclipse.jetty.ee11.servlet.ServletHandler;
+import org.eclipse.jetty.ee11.servlet.ServletHolder;
+import org.eclipse.jetty.ee11.servlet.ServletMapping;
 import org.eclipse.jetty.server.Response;
 import org.eclipse.jetty.util.ArrayUtil;
 import org.eclipse.jetty.util.Callback;
@@ -60,12 +60,12 @@ import org.slf4j.LoggerFactory;
 
 /**
  * <p>Specialized {@link ServletHandler} to be used inside specialized
- * {@link org.eclipse.jetty.ee10.servlet.ServletContextHandler} for Pax Web specific invocation and management of
+ * {@link org.eclipse.jetty.ee11.servlet.ServletContextHandler} for Pax Web specific invocation and management of
  * servlets.</p>
  *
  * <p>Remember (a note to myself as well), {@link ServletHandler} in Jetty is not for handling single servlet, it's
  * for handling <strong>all</strong> the servlets within single
- * {@link org.eclipse.jetty.ee10.servlet.ServletContextHandler}.</p>
+ * {@link org.eclipse.jetty.ee11.servlet.ServletContextHandler}.</p>
  */
 public class PaxWebServletHandler extends ServletHandler {
 
@@ -96,7 +96,7 @@ public class PaxWebServletHandler extends ServletHandler {
 	private final ThreadLocal<PaxWebServletHolder> currentServletHolder = new ThreadLocal<>();
 
 	/**
-	 * Create new {@link ServletHandler} for given {@link org.eclipse.jetty.ee10.servlet.ServletContextHandler}
+	 * Create new {@link ServletHandler} for given {@link org.eclipse.jetty.ee11.servlet.ServletContextHandler}
 	 * @param default404Servlet this servlet will be used when there's no mapped servlet
 	 */
 	PaxWebServletHandler(Servlet default404Servlet, OsgiSessionAttributeListener osgiSessionsBridge) {
@@ -240,8 +240,8 @@ public class PaxWebServletHandler extends ServletHandler {
 	}
 
 	/**
-	 * Override the method from {@link org.eclipse.jetty.ee10.servlet.ServletContextHandler} just because
-	 * {@code org.eclipse.jetty.ee10.websocket.jakarta.server.config.JakartaWebSocketServletContainerInitializer} adds
+	 * Override the method from {@link org.eclipse.jetty.ee11.servlet.ServletContextHandler} just because
+	 * {@code org.eclipse.jetty.ee11.websocket.jakarta.server.config.JakartaWebSocketServletContainerInitializer} adds
 	 * {@link FilterHolder} directly, while we use {@link PaxWebFilterHolder} array.
 	 * @param holder
 	 * @param pathSpec

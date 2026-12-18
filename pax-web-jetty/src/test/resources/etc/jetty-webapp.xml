@@ -20,12 +20,12 @@
 <Configure id="chc">
 	<Call name="addHandler">
 		<Arg>
-			<New class="org.eclipse.jetty.ee10.webapp.WebAppContext">
+			<New class="org.eclipse.jetty.ee11.webapp.WebAppContext">
 				<Set name="contextPath">/app1</Set>
 				<Set name="allowNullPathInContext">false</Set>
 				<Set name="configurationClasses">
 					<Array type="java.lang.String">
-						<Item>org.eclipse.jetty.ee10.webapp.WebXmlConfiguration</Item>
+						<Item>org.eclipse.jetty.ee11.webapp.WebXmlConfiguration</Item>
 					</Array>
 				</Set>
 				<!--

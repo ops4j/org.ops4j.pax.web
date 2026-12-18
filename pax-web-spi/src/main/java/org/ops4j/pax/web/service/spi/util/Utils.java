@@ -501,7 +501,7 @@ public class Utils {
 	/**
 	 * Specialized method that's used to add Jetty WebSocket bundle that we know to contain required
 	 * {@link jakarta.servlet.ServletContainerInitializer} services.
-	 * Jetty has websocket related SCI in jetty-ee10-websocket-jakarta-server
+	 * Jetty has websocket related SCI in jetty-ee11-websocket-jakarta-server
 	 * @param bundle
 	 * @return
 	 */
@@ -512,7 +512,7 @@ public class Utils {
 		}
 		Bundle[] bundles = new Bundle[] { null, null };
 		for (Bundle b : ctx.getBundles()) {
-			if ("org.eclipse.jetty.ee10.websocket.jakarta.server".equals(b.getSymbolicName())) {
+			if ("org.eclipse.jetty.ee11.websocket.jakarta.server".equals(b.getSymbolicName())) {
 				return b;
 			}
 		}
