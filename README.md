@@ -2,7 +2,7 @@ OPS4j Pax Web
 =============
 
 [![CircleCI](https://circleci.com/gh/ops4j/org.ops4j.pax.web.svg?style=svg)](https://circleci.com/gh/ops4j/org.ops4j.pax.web)
-[![Maven Central](https://maven-badges.herokuapp.com/maven-central/org.ops4j.pax/web/badge.svg)](https://maven-badges.herokuapp.com/maven-central/org.ops4j.pax/web)
+[![Maven Central](https://img.shields.io/maven-central/v/org.ops4j.pax/web)](https://central.sonatype.com/artifact/org.ops4j.pax/web)
 [![License](https://img.shields.io/hexpm/l/plug.svg)](https://ops4j1.jira.com/wiki/display/ops4j/Licensing)
 
 What is Pax Web
