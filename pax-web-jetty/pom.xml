@@ -43,10 +43,10 @@
 					<instructions>
 						<Bundle-Activator>org.ops4j.pax.web.service.jetty.internal.Activator</Bundle-Activator>
 						<Import-Package>
-							<!-- Servlet API 6.0+ (JakartaEE 10+) -->
-							jakarta.servlet;version="[6,7)",
-							jakarta.servlet.annotation;version="[6,7)",
-							jakarta.servlet.http;version="[6,7)",
+							<!-- Servlet API 6.1+ (JakartaEE 11+) -->
+							jakarta.servlet;version="[6.1,7)",
+							jakarta.servlet.annotation;version="[6.1,7)",
+							jakarta.servlet.http;version="[6.1,7)",
 
 							jakarta.annotation;version="[3.0,4.0)";resolution:=optional,
 
@@ -173,24 +173,24 @@
 			<artifactId>jetty-security</artifactId>
 		</dependency>
 <!--		<dependency>-->
-<!--			<groupId>org.eclipse.jetty.ee10</groupId>-->
-<!--			<artifactId>jetty-ee10-jaas</artifactId>-->
+<!--			<groupId>org.eclipse.jetty.ee11</groupId>-->
+<!--			<artifactId>jetty-ee11-jaas</artifactId>-->
 <!--		</dependency>-->
 		<dependency>
 			<groupId>org.eclipse.jetty</groupId>
 			<artifactId>jetty-server</artifactId>
 		</dependency>
 		<dependency>
-			<groupId>org.eclipse.jetty.ee10</groupId>
-			<artifactId>jetty-ee10-servlet</artifactId>
+			<groupId>org.eclipse.jetty.ee11</groupId>
+			<artifactId>jetty-ee11-servlet</artifactId>
 		</dependency>
 		<dependency>
 			<groupId>org.eclipse.jetty</groupId>
 			<artifactId>jetty-xml</artifactId>
 		</dependency>
 		<dependency>
-			<groupId>org.eclipse.jetty.ee10</groupId>
-			<artifactId>jetty-ee10-plus</artifactId>
+			<groupId>org.eclipse.jetty.ee11</groupId>
+			<artifactId>jetty-ee11-plus</artifactId>
 			<exclusions>
 				<exclusion>
 					<groupId>jakarta.transaction</groupId>
@@ -205,8 +205,8 @@
 			<optional>true</optional>
 		</dependency>
 		<dependency>
-			<groupId>org.eclipse.jetty.ee10</groupId>
-			<artifactId>jetty-ee10-webapp</artifactId>
+			<groupId>org.eclipse.jetty.ee11</groupId>
+			<artifactId>jetty-ee11-webapp</artifactId>
 			<scope>test</scope>
 		</dependency>
 
@@ -236,8 +236,8 @@
 		</dependency>
 
 <!--		<dependency>-->
-<!--			<groupId>org.eclipse.jetty.ee10.websocket</groupId>-->
-<!--			<artifactId>jetty-ee10-websocket-jetty-api</artifactId>-->
+<!--			<groupId>org.eclipse.jetty.ee11.websocket</groupId>-->
+<!--			<artifactId>jetty-ee11-websocket-jetty-api</artifactId>-->
 <!--			<scope>provided</scope>-->
 <!--		</dependency>-->
 		<dependency>
@@ -256,23 +256,23 @@
 			<scope>provided</scope>
 		</dependency>
 		<dependency>
-			<groupId>org.eclipse.jetty.ee10.websocket</groupId>
-			<artifactId>jetty-ee10-websocket-servlet</artifactId>
+			<groupId>org.eclipse.jetty.ee11.websocket</groupId>
+			<artifactId>jetty-ee11-websocket-servlet</artifactId>
 			<scope>provided</scope>
 		</dependency>
 		<dependency>
-			<groupId>org.eclipse.jetty.ee10.websocket</groupId>
-			<artifactId>jetty-ee10-websocket-jakarta-common</artifactId>
+			<groupId>org.eclipse.jetty.ee11.websocket</groupId>
+			<artifactId>jetty-ee11-websocket-jakarta-common</artifactId>
 			<scope>provided</scope>
 		</dependency>
 		<dependency>
-			<groupId>org.eclipse.jetty.ee10.websocket</groupId>
-			<artifactId>jetty-ee10-websocket-jakarta-client</artifactId>
+			<groupId>org.eclipse.jetty.ee11.websocket</groupId>
+			<artifactId>jetty-ee11-websocket-jakarta-client</artifactId>
 			<scope>provided</scope>
 		</dependency>
 		<dependency>
-			<groupId>org.eclipse.jetty.ee10.websocket</groupId>
-			<artifactId>jetty-ee10-websocket-jakarta-server</artifactId>
+			<groupId>org.eclipse.jetty.ee11.websocket</groupId>
+			<artifactId>jetty-ee11-websocket-jakarta-server</artifactId>
 			<scope>provided</scope>
 		</dependency>
 

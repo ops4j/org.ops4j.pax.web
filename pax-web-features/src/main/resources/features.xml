@@ -80,9 +80,9 @@
 		<bundle start-level="30">mvn:org.eclipse.jetty/jetty-session/${dependency.org.eclipse.jetty}</bundle>
 		<bundle start-level="30">mvn:org.eclipse.jetty/jetty-security/${dependency.org.eclipse.jetty}</bundle>
 		<bundle start-level="30">mvn:org.eclipse.jetty/jetty-jmx/${dependency.org.eclipse.jetty}</bundle>
-<!--		<bundle start-level="30">mvn:org.eclipse.jetty.ee10/jetty-ee10-annotations/${dependency.org.eclipse.jetty}</bundle>-->
-		<bundle start-level="30">mvn:org.eclipse.jetty.ee10/jetty-ee10-servlet/${dependency.org.eclipse.jetty}</bundle>
-		<bundle start-level="30">mvn:org.eclipse.jetty.ee10/jetty-ee10-servlets/${dependency.org.eclipse.jetty}</bundle>
+<!--		<bundle start-level="30">mvn:org.eclipse.jetty.ee11/jetty-ee11-annotations/${dependency.org.eclipse.jetty}</bundle>-->
+		<bundle start-level="30">mvn:org.eclipse.jetty.ee11/jetty-ee11-servlet/${dependency.org.eclipse.jetty}</bundle>
+		<bundle start-level="30">mvn:org.eclipse.jetty.ee11/jetty-ee11-servlets/${dependency.org.eclipse.jetty}</bundle>
 	</feature>
 
 	<feature name="pax-web-jetty-extras" description="Jetty 12 additional bundles" version="${dependency.org.eclipse.jetty}">
@@ -114,12 +114,12 @@
 		<bundle start-level="30">mvn:org.eclipse.jetty.websocket/jetty-websocket-core-common/${dependency.org.eclipse.jetty}</bundle>
 		<bundle start-level="30">mvn:org.eclipse.jetty.websocket/jetty-websocket-core-client/${dependency.org.eclipse.jetty}</bundle>
 		<bundle start-level="30">mvn:org.eclipse.jetty.websocket/jetty-websocket-core-server/${dependency.org.eclipse.jetty}</bundle>
-		<bundle start-level="30">mvn:org.eclipse.jetty.ee10/jetty-ee10-webapp/${dependency.org.eclipse.jetty}</bundle>
-		<bundle start-level="30">mvn:org.eclipse.jetty.ee10.websocket/jetty-ee10-websocket-jakarta-common/${dependency.org.eclipse.jetty}</bundle>
-		<bundle start-level="30">mvn:org.eclipse.jetty.ee10.websocket/jetty-ee10-websocket-jakarta-client/${dependency.org.eclipse.jetty}</bundle>
-		<bundle start-level="30">mvn:org.eclipse.jetty.ee10.websocket/jetty-ee10-websocket-jakarta-server/${dependency.org.eclipse.jetty}</bundle>
-		<bundle start-level="30">mvn:org.eclipse.jetty.ee10.websocket/jetty-ee10-websocket-jetty-server/${dependency.org.eclipse.jetty}</bundle>
-		<bundle start-level="30">mvn:org.eclipse.jetty.ee10.websocket/jetty-ee10-websocket-servlet/${dependency.org.eclipse.jetty}</bundle>
+		<bundle start-level="30">mvn:org.eclipse.jetty.ee11/jetty-ee11-webapp/${dependency.org.eclipse.jetty}</bundle>
+		<bundle start-level="30">mvn:org.eclipse.jetty.ee11.websocket/jetty-ee11-websocket-jakarta-common/${dependency.org.eclipse.jetty}</bundle>
+		<bundle start-level="30">mvn:org.eclipse.jetty.ee11.websocket/jetty-ee11-websocket-jakarta-client/${dependency.org.eclipse.jetty}</bundle>
+		<bundle start-level="30">mvn:org.eclipse.jetty.ee11.websocket/jetty-ee11-websocket-jakarta-server/${dependency.org.eclipse.jetty}</bundle>
+		<bundle start-level="30">mvn:org.eclipse.jetty.ee11.websocket/jetty-ee11-websocket-jetty-server/${dependency.org.eclipse.jetty}</bundle>
+		<bundle start-level="30">mvn:org.eclipse.jetty.ee11.websocket/jetty-ee11-websocket-servlet/${dependency.org.eclipse.jetty}</bundle>
 	</feature>
 
 	<feature name="pax-web-jetty-http2" description="Jetty 12 bundles for HTTP/2 support" version="${dependency.org.eclipse.jetty}" >

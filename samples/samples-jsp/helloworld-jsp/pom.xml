@@ -73,8 +73,30 @@
 				</configuration>
 			</plugin>
 			<plugin>
-				<groupId>org.eclipse.jetty.ee10</groupId>
-				<artifactId>jetty-ee10-jspc-maven-plugin</artifactId>
+				<groupId>org.eclipse.jetty.ee11</groupId>
+				<artifactId>jetty-ee11-jspc-maven-plugin</artifactId>
+				<dependencies>
+					<!--
+						Jetty EE11 uses JSTL from org.glassfish.wasp, where the tags are in org.glassfish.wasp.taglibs.
+						pax-web-jsp exports org.apache.taglibs, so compile the JSPs with the JSTL that uses it
+					-->
+					<dependency>
+						<groupId>org.eclipse.jetty.ee11</groupId>
+						<artifactId>jetty-ee11-glassfish-jstl</artifactId>
+						<version>${dependency.org.eclipse.jetty}</version>
+						<exclusions>
+							<exclusion>
+								<groupId>org.glassfish.wasp</groupId>
+								<artifactId>wasp</artifactId>
+							</exclusion>
+						</exclusions>
+					</dependency>
+					<dependency>
+						<groupId>org.glassfish.web</groupId>
+						<artifactId>jakarta.servlet.jsp.jstl</artifactId>
+						<version>${dependency.org.glassfish.web.jsp.jstl}</version>
+					</dependency>
+				</dependencies>
 				<executions>
 					<execution>
 						<id>jspc</id>
